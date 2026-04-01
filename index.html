@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Макаронная лавка</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fff5f7, #ffe4ec);
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #ff6f91;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 22px;
+}
+
+nav span {
+    margin: 0 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav span:hover {
+    transform: scale(1.1);
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1606313564200-e75d5e30476c') center/cover no-repeat;
+    color: white;
+}
+
+.hero h2 {
+    font-size: 48px;
+    background: rgba(0,0,0,0.4);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.hero p {
+    background: rgba(0,0,0,0.4);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.hero button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    border: none;
+    background: #ff4f87;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    transform: scale(1.1);
+}
+
+/* PRODUCTS */
+.products {
+    display: none;
+    padding: 40px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card h3 {
+    margin: 0;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+.card button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: #ff4f87;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* CART BUTTON */
+.cart-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff4f87;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.modal-content ul {
+    padding: 0;
+    list-style: none;
+}
+
+.modal-content li {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+/* BUTTONS IN MODAL */
+.modal-content button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.modal-content button:first-of-type {
+    background: #ff4f87;
+    color: white;
+}
+
+.modal-content button:last-of-type {
+    background: #eee;
+    color: #333;
+}
+
+.modal-content button:hover {
+    transform: scale(1.05);
+}
+
+/* DELETE BUTTON */
+.modal-content li button {
+    background: transparent;
+    border: none;
+    color: #ff4f87;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.modal-content li button:hover {
+    transform: scale(1.2);
+    color: red;
+}
+
+/* ANIMATION */
+.fade {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .hero h2 {font-size: 28px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Macaron Shop</h1>
+    <nav>
+        <span onclick="showHome()">Главная</span>
+        <span onclick="showProducts()">Меню</span>
+        <span onclick="openCart()">Корзина</span>
+    </nav>
+</header>
+ <section id="home" class="hero fade">
+    <h2>Макаронная лавка</h2>
+    <p>Свежие французские десерты в Караколе</p>
+    <button onclick="showProducts()">Смотреть меню</button>
+</section>
+
+<section id="products" class="products">
+    <h2>Наши макаронс</h2>
+    <div class="grid" id="grid"></div>
+</section>
+
+<div class="cart-btn" onclick="openCart()">🛒 <span id="count">0</span></div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>Корзина</h3>
+        <ul id="list"></ul>
+        <p>Итого: <span id="total">0</span> сом</p>
+        <button onclick="checkout()">Оформить заказ</button>
+        <button onclick="closeCart()">Закрыть</button>
+    </div>
+</div>
+
+<script>
+const products = [
+{ name:"Ванильный макарон", desc:"Нежный вкус ванили", img:"https://macaronshop.ru/wp-content/uploads/2022/04/vanil_-1.png"},
+{ name:"Шоколадный макарон", desc:"Насыщенный шоколад", img:" https://png.pngtree.com/png-vector/20241213/ourmid/pngtree-chocolate-macaron-close-up-png-image_14756028.png"},
+{ name:"Клубничный макарон", desc:"Свежая клубника", img:"https://www.tirhleb.com/export/sites/THK/.galleries/pictures/%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%D1%81-%D0%9A%D0%BB%D1%83%D0%B1%D0%BD%D0%B8%D1%87%D0%BD%D1%8B%D0%B9-1200-800-1-1-29-08-2025-001.jpg "},
+{ name:"Фисташковый макарон", desc:"Ореховый вкус", img:"https://paris-dessert.ua/uploadfiles/catalogue/items/620f87e9b9af8.jpg "},
+{ name:"Манго макарон", desc:"Тропический вкус", img:" https://tsx.x5static.net/i/400x400-fit/xdelivery/files/e4/62/8db2cd3e839b49f6f11cbde936e4.jpg"},
+{ name:"Лимонный макарон", desc:"Кисло-сладкий", img:"https://www.tirhleb.com/export/sites/THK/.galleries/pictures/%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%D1%81-%D0%9B%D0%B8%D0%BC%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-1200-800-1-1-29-08-2025-001.jpg "},
+{ name:"Карамельный макарон", desc:"Сладкая карамель", img:" https://hwcakes.ru/uploads/filestorage/catalog/elements/large-37395.jpg?v=1748505823"},
+{ name:"Черничный макарон", desc:"Яркий вкус", img:" https://png.pngtree.com/png-vector/20250106/ourmid/pngtree-purple-pastry-png-image_14838730.png "},
+{ name:"Кокосовый макарон", desc:"Лёгкий кокос", img:"https://paris-dessert.ua/uploadfiles/catalogue/items/620f981e2e29f.jpg "},
+{ name:"Малиновый макарон", desc:"Кисло-сладкий", img:" https://macaronshop.ru/wp-content/uploads/2021/07/vishnya.png"},
+{ name:"Фундук макарон", desc:"Ореховый", img:" https://macaronshop.ru/wp-content/uploads/2023/03/oreh.png"},
+{ name:"Мятный макарон", desc:"Освежающий", img:" https://lily.kiev.ua/products/2023_10/thumb_files/1200x800/1697014113-2438.jpg"}
+];
+
+let cart = [];
+const grid = document.getElementById("grid");
+
+products.forEach(p=>{
+    const div=document.createElement("div");
+    div.className="card fade";
+    div.innerHTML=`
+        <img src="${p.img}">
+        <div class="card-content">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <button onclick="add('${p.name}')">В корзину</button>
+        </div>
+    `;
+    grid.appendChild(div);
+});
+
+function showHome(){
+    document.getElementById("home").style.display="flex";
+    document.getElementById("products").style.display="none";
+}
+
+function showProducts(){
+    document.getElementById("home").style.display="none";
+    document.getElementById("products").style.display="block";
+}
+
+function add(item){
+    cart.push(item);
+    update();
+}
+
+function update(){
+    document.getElementById("count").innerText=cart.length;
+
+    const list=document.getElementById("list");
+    list.innerHTML="";
+
+    cart.forEach((c,i)=>{
+        const li=document.createElement("li");
+        li.innerHTML=`${c} <button onclick="removeItem(${i})">❌</button>`;
+        list.appendChild(li);
+    });
+
+    document.getElementById("total").innerText=cart.length*60;
+}
+
+function removeItem(i){
+    cart.splice(i,1);
+    update();
+}
+
+function openCart(){
+    document.getElementById("modal").style.display="block";
+}
+
+function closeCart(){
+    document.getElementById("modal").style.display="none";
+}
+
+function checkout(){
+    alert("Заказ оформлен!");
+    cart=[];
+    update();
+    closeCart();
+}
+</script>
+
+</body>
+</html>
